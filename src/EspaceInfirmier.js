@@ -195,7 +195,7 @@ function EspaceInfirmier() {
             </div>
           </section>
 
-          <section style={styles.section}>
+          <section style={styles.section} className="nurse-section">
             <div style={styles.sectionHeader}>
               <div>
                 <h2>Dernières demandes</h2>
@@ -253,7 +253,7 @@ function EspaceInfirmier() {
 
     if (pageActive === "demandes") {
       return (
-        <section style={styles.section}>
+        <section style={styles.section} className="nurse-section">
           <div style={styles.sectionHeader}>
             <div>
               <h2>Demandes de réservation</h2>
@@ -337,7 +337,7 @@ function EspaceInfirmier() {
 
     if (pageActive === "rendezvous") {
       return (
-        <section style={styles.section}>
+        <section style={styles.section} className="nurse-section">
           <div style={styles.sectionHeader}>
             <div>
               <h2>Mes rendez-vous</h2>
@@ -399,7 +399,7 @@ function EspaceInfirmier() {
 
     if (pageActive === "patients") {
       return (
-        <section style={styles.section}>
+        <section style={styles.section} className="nurse-section">
           <div style={styles.sectionHeader}>
             <div>
               <h2>Mes patients</h2>
@@ -474,7 +474,7 @@ function EspaceInfirmier() {
   };
 
   return (
-    <div style={styles.page}>
+    <div style={styles.page} className="nurse-page">
       <style>{`
         * {
           box-sizing: border-box;
@@ -504,36 +504,92 @@ function EspaceInfirmier() {
           transform: translateY(-1px);
         }
 
-        @media(max-width: 850px) {
+        @media (max-width: 850px) {
           .nurse-page {
             flex-direction: column !important;
+            width: 100%;
           }
 
           .nurse-sidebar {
             width: 100% !important;
+            padding: 14px 12px !important;
+            flex-shrink: 0;
           }
 
           .nurse-menu {
-            margin-top: 20px !important;
+            margin-top: 12px !important;
+            display: flex !important;
+            flex-direction: row;
+            gap: 8px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .nurse-menu-title {
+            display: none;
+          }
+
+          .nurse-menu-button {
+            width: auto !important;
+            min-height: 44px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-bottom: 0 !important;
+            padding: 12px !important;
+          }
+
+          .nurse-sidebar-bottom {
+            margin-top: 10px;
+            padding-top: 12px !important;
           }
 
           .nurse-main {
+            width: 100%;
+            min-width: 0;
             padding: 20px !important;
           }
 
           .nurse-header {
             flex-direction: column;
             align-items: flex-start !important;
+            gap: 15px;
+          }
+
+          .nurse-section {
+            width: 100%;
           }
         }
 
-        @media(max-width: 500px) {
+        @media (max-width: 500px) {
           .nurse-main {
             padding: 12px !important;
           }
 
           .nurse-section {
             padding: 16px !important;
+          }
+
+          .nurse-header {
+            gap: 12px !important;
+          }
+
+          .nurse-header h2 {
+            font-size: 21px !important;
+          }
+
+          .nurse-header p {
+            font-size: 13px !important;
+            line-height: 1.5;
+          }
+
+          .nurse-sidebar {
+            padding: 14px 10px !important;
+          }
+
+          .nurse-menu-button {
+            font-size: 13px !important;
           }
         }
       `}</style>
@@ -547,7 +603,9 @@ function EspaceInfirmier() {
           </div>
 
           <div style={styles.menu} className="nurse-menu">
-            <p style={styles.menuTitle}>ESPACE PROFESSIONNEL</p>
+            <p style={styles.menuTitle} className="nurse-menu-title">
+              ESPACE PROFESSIONNEL
+            </p>
 
             {menu.map((item) => (
               <button
@@ -572,7 +630,6 @@ function EspaceInfirmier() {
               </button>
             ))}
 
-            {/* NOUVEAU MENU MON COMPTE */}
             <button
               type="button"
               className="nurse-menu-button"
@@ -585,7 +642,10 @@ function EspaceInfirmier() {
           </div>
         </div>
 
-        <div style={styles.sidebarBottom}>
+        <div
+          style={styles.sidebarBottom}
+          className="nurse-sidebar-bottom"
+        >
           <button
             style={styles.logoutButton}
             onClick={handleDeconnexion}
@@ -780,7 +840,8 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     fontSize: "20px",
-    fontWeight: "bold"
+    fontWeight: "bold",
+    flexShrink: 0
   },
 
   profileRole: {
