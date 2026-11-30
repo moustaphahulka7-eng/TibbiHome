@@ -366,7 +366,11 @@ class APropos extends React.Component {
           {/* DEVELOPPEUR DU PROJET */}
           <section className="apropos-developpeur">
 
-           <img src="..." alt="Moustapha" />
+           <img
+           src={moustapha}
+            alt="Moustapha Ahmed Bouh"
+              className="apropos-photo"
+                                    />
 
             <div className="apropos-developpeur-texte">
 
